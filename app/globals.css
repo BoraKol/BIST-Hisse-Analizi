@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@layer base {
+  :root {
+    --background: 215 32% 8%;
+    --foreground: 210 40% 98%;
+    --card: 215 32% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 215 32% 8%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 215 32% 10%;
+    --secondary: 215 32% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 32% 15%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 32% 15%;
+    --input: 215 32% 15%;
+    --ring: 215 20.2% 65.1%;
+    --radius: 0.75rem;
+  }
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  background-image: 
+    radial-gradient(circle at 50% -20%, hsl(var(--accent) / 0.15), transparent 60%),
+    radial-gradient(circle at 0% 100%, hsl(var(--accent) / 0.05), transparent 40%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+.glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-dropdown {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.glass-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glow {
+  box-shadow: 0 0 20px -5px hsl(var(--accent) / 0.5);
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media print {
+  /* Hide browser headers/footers (localhost:3000, date, etc) */
+  @page {
+    margin: 0;
+    size: auto;
+  }
+
+  /* General Print Visibility */
+  .no-print, 
+  header, 
+  footer, 
+  button, 
+  aside,
+  nav,
+  .fixed,
+  [role="dialog"] {
+    display: none !important;
+    opacity: 0 !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 1.5cm !important;
+  }
+
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    max-width: none !important;
+  }
+
+  /* Layout Adjustments for printing */
+  .lg\:col-span-8 {
+    width: 100% !important;
+    display: block !important;
+  }
+
+  #report-container {
+    display: block !important;
+    padding: 0 !important; 
+    margin: 0 !important;
+    background: white !important;
+    min-height: auto !important;
+  }
+
+  .prose {
+    color: #000 !important;
+    font-size: 11pt !important;
+    line-height: 1.6 !important;
+    font-family: 'Georgia', serif !important;
+  }
+
+  .prose h1, .prose h2, .prose h3 {
+    font-family: Arial, sans-serif !important;
+    color: #000 !important;
+    margin-top: 1.5em !important;
+    margin-bottom: 0.5em !important;
+    page-break-after: avoid;
+  }
+
+  .prose table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    margin: 1em 0 !important;
+  }
+
+  .prose th, .prose td {
+    border: 1px solid #ddd !important;
+    padding: 8px !important;
+    color: #000 !important;
+  }
+
+  .prose th {
+    background-color: #f2f2f2 !important;
+  }
+
+  .prose table, .prose pre, .prose blockquote {
+    page-break-inside: avoid;
+  }
+}
+
